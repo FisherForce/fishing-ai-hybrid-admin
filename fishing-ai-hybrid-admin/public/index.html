@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Fishing AI — Hybride</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Fishing AI (Hybride)</h1>
+      <p class="tagline">Règles + IA optionnelle pour enrichir les conseils</p>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card input-card">
+      <h2>Décris ton spot</h2>
+      <label>Nom du spot
+        <input id="spotName" placeholder="Ex: Étang du Moulin"></input>
+      </label>
+
+      <label>Type d'eau
+        <select id="waterType">
+          <option>Étang</option>
+          <option>Rivière</option>
+          <option>Lac</option>
+          <option>Canal</option>
+        </select>
+      </label>
+
+      <label>Fond / Structure
+        <input id="structure" placeholder="Ex: herbiers, rochers, faible profondeur"></input>
+      </label>
+
+      <label>Fréquentation
+        <select id="pressure">
+          <option value="low">Faible</option>
+          <option value="medium" selected>Moyenne</option>
+          <option value="high">Élevée</option>
+        </select>
+      </label>
+
+      <label>Espèce ciblée
+        <input id="targetSpecies" placeholder="Ex: brochet, perche, carpe"></input>
+      </label>
+
+      <label>Heure / Date prévue
+        <input id="dateTime" type="datetime-local"></input>
+      </label>
+
+      <label>Conditions (brève)
+        <input id="conditions" placeholder="Ex: clair, pluie légère, vent NE"></input>
+      </label>
+
+      <div class="row">
+        <button id="getAdvice">Obtenir des conseils</button>
+        <button id="clearBtn" class="secondary">Réinitialiser</button>
+      </div>
+      <p class="muted">Admin: <a href="/admin">Gérer sponsors</a></p>
+    </section>
+
+    <section class="card output-card">
+      <h2>Conseils de l'IA</h2>
+      <div id="advice">
+        <p class="muted">Aucun conseil demandé pour le moment — remplis le formulaire puis clique sur "Obtenir des conseils".</p>
+      </div>
+
+      <details class="settings">
+        <summary>Paramètres avancés</summary>
+        <label>
+          Autoriser références sponsorisées
+          <input type="checkbox" id="allowSponsors">
+        </label>
+        <p class="muted">Si tu as une clé OpenAI dans le backend, les conseils seront enrichis par l'IA.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Prototype hybride — lis le README pour configurer la clé OpenAI.</small>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

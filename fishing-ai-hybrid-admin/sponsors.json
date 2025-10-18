@@ -1,0 +1,12 @@
+[
+  {
+    "brand": "ExempleLures",
+    "models": [
+      "EX-123"
+    ],
+    "species": [
+      "brochet"
+    ],
+    "allowed": true
+  }
+]
